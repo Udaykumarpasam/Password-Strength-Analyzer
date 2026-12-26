@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Password Security Analyzer</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="main-container">
+
+        <!-- LEFT PANEL -->
+        <section class="input-panel">
+
+            <div class="brand-header">
+
+                <div class="brand-icon">🛡️</div>
+
+                <div>
+                    <h1>Password Security Analyzer</h1>
+                    <p>Cybersecurity | Password Assessment Tool</p>
+                </div>
+
+            </div>
+
+            <h2>Test Your Password</h2>
+
+            <p class="subtitle">
+                Analyze your password security using multiple checks.
+            </p>
+
+            <label for="password">Enter Password</label>
+
+            <div class="password-input">
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                >
+
+                <button id="togglePassword" type="button">
+                    Show
+                </button>
+            </div>
+
+            <p class="character-count">
+                Characters: <span id="lengthCount">0</span>
+            </p>
+
+            <div class="button-group">
+
+                <button id="analyzeBtn" type="button">
+                    Analyze Password
+                </button>
+
+                <button id="clearBtn" type="button">
+                    Clear
+                </button>
+
+            </div>
+
+            <div class="notice">
+                <p>
+                    🔒 Your password is analyzed locally in your browser.
+                    It is not sent to a server.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT PANEL -->
+        <section class="results-panel">
+
+            <h2>Security Dashboard</h2>
+
+            <!-- STRENGTH CARD -->
+            <div class="strength-card">
+
+                <p>Password Strength</p>
+
+                <h2 id="strength">Not Analyzed</h2>
+
+                <div class="progress-background">
+                    <div id="strengthProgress"></div>
+                </div>
+
+                <p>
+                    Security Score:
+                    <span id="score">0/9</span>
+                </p>
+
+                <div class="security-summary">
+
+                    <p>
+                        Security Score:
+                        <span id="securityPercentage">0%</span>
+                    </p>
+
+                    <p>
+                        Requirements Passed:
+                        <span id="passedCount">0/8</span>
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ANALYSIS STATUS -->
+            <div class="analysis-status">
+
+                <span class="status-dot"></span>
+
+                <span id="analysisStatus">
+                    Waiting for password analysis
+                </span>
+
+            </div>
+
+
+            <!-- REQUIREMENTS -->
+            <div class="requirements-card">
+
+                <h3>Password Requirements</h3>
+
+                <div class="requirement">
+                    <span>Length (8+)</span>
+                    <span id="length" class="status">-</span>
+                </div>
+
+                <div class="requirement">
+                    <span>Uppercase Letters</span>
+                    <span id="uppercase" class="status">-</span>
+                </div>
+
+                <div class="requirement">
+                    <span>Lowercase Letters</span>
+                    <span id="lowercase" class="status">-</span>
+                </div>
+
+                <div class="requirement">
+                    <span>Numbers</span>
+                    <span id="numbers" class="status">-</span>
+                </div>
+
+                <div class="requirement">
+                    <span>Special Characters</span>
+                    <span id="special" class="status">-</span>
+                </div>
+
+                <div class="requirement">
+                    <span>Common Password</span>
+                    <span id="common" class="status">-</span>
+                </div>
+
+                <div class="requirement">
+                    <span>Repeated Characters</span>
+                    <span id="repeated" class="status">-</span>
+                </div>
+
+                <div class="requirement">
+                    <span>Sequential Patterns</span>
+                    <span id="sequential" class="status">-</span>
+                </div>
+
+            </div>
+
+
+            <!-- SECURITY FEEDBACK -->
+            <div class="feedback-card">
+
+                <h3>Security Feedback</h3>
+
+                <p id="securityFeedback">
+                    Enter a password to begin analysis.
+                </p>
+
+            </div>
+
+
+            <!-- RECOMMENDATIONS -->
+            <div class="recommendations-card">
+
+                <h3>Security Recommendations</h3>
+
+                <ul id="recommendations"></ul>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
